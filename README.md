@@ -1,3 +1,33 @@
+# FinDock fork of FFLib ApexMocks
+
+FinDock maintains this fork of [fflib-apex-mocks](https://github.com/apex-enterprise-patterns/fflib-apex-mocks) for PaymentHub and other FinDock packages.
+
+## Branches
+
+| Branch | Purpose |
+| --- | --- |
+| [`develop`](https://github.com/maciej-findock/fflib-apex-mocks/tree/develop) | Default branch for FinDock changes and selected upstream fixes. Start feature branches here and target this branch in pull requests. |
+| [`master`](https://github.com/maciej-findock/fflib-apex-mocks/tree/master) | Upstream baseline. Update it only when synchronizing with upstream. It may lag behind upstream between updates. |
+
+## Contributing
+
+1. Check whether upstream already has a fix. If you bring one into `develop`, link the upstream pull request or commit and explain any adaptations.
+2. Keep changes focused and avoid unrelated formatting so future upstream merges are easier to review.
+3. Run the relevant tests and include the results in your pull request.
+4. When updating a FinDock package that includes a copy of this library, link the corresponding change in this fork so maintainers can track both versions.
+
+## Managed-package compatibility
+
+Keep [`fflib_Mocks`](sfdx-source/apex-mocks/test/classes/fflib_Mocks.cls) and its metadata file on `develop` during upstream merges. PaymentHub retains this deprecated class as an empty stub to preserve its metadata identity in managed packages. Check the release and upgrade constraints of consuming packages before considering removal.
+
+## Synchronizing with upstream
+
+1. Fast-forward this fork’s `master` to [upstream `master`](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/tree/master). If the branches have diverged, investigate before proceeding.
+2. Open a pull request from this fork’s `master` into `develop`. Check for conflicts with FinDock customizations and fixes already brought over individually.
+3. Review the diff and run the tests before merging. Validate the merged version in each consuming package before rolling it out.
+
+---
+
 # FFLib ApexMocks Framework
 
 ![Push Source and Run Apex Tests](https://github.com/apex-enterprise-patterns/fflib-apex-mocks/workflows/Create%20a%20Scratch%20Org,%20Push%20Source%20and%20Run%20Apex%20Tests/badge.svg)
